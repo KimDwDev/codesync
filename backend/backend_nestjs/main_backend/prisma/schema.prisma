@@ -1,0 +1,72 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model BnvsToken {
+  id Int @id @default(autoincrement())
+  token String @unique
+  teacher_id String 
+  group String
+
+  user User?
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@map("nestjs_bnvstokens")
+
+}
+
+model User {
+  id String @id @default(uuid())
+  email String @unique
+  nickname String @unique
+  hash String
+
+  check1 Boolean
+  check2 Boolean
+  choice Boolean
+
+  bnvs_token BnvsToken @relation(fields: [token], references: [token], onDelete: Cascade)
+  token String @unique
+
+  authtoken AuthToken[]
+
+  first_name String? @db.VarChar(40)
+  last_name String? @db.VarChar(250)
+  gender String? @db.VarChar(50)
+  group String? @db.VarChar(255)
+  phone_1 String? @db.VarChar(255)
+  phone_2 String? @db.VarChar(255)
+  phone_3 String? @db.VarChar(255)
+  introduce String? @db.VarChar(1000)
+
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt 
+
+  @@map("nestjs_users")
+}
+
+model AuthToken {
+  id Int @id @default(autoincrement())
+  computer_number String @unique
+  access_token String
+  refresh_token_hash String
+
+  user User @relation(fields: [userId], references: [id] , onDelete: Cascade)
+  userId String 
+
+  createAt DateTime @default(now())
+  updateAt DateTime @updatedAt
+
+  @@map("nestjs_authtokens")
+}

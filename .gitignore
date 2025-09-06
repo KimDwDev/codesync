@@ -1,0 +1,18 @@
+# 프론트엔드
+frontend/frontend_django/myenv
+frontend/frontend_django/main_frontend/.env
+frontend/frontend_django/main_frontend/db.sqlite3
+frontend/frontend_django/main_frontend/*/**/__pycache__
+
+# 백엔드 
+backend/backend_nestjs/main_backend/.env
+backend/backend_nestjs/main_backend/dist/
+backend/backend_nestjs/main_backend/node_modules/
+backend/backend_nestjs/main_backend/prisma/migrations/
+
+# 백엔드 장고
+backend/backend_django/main_backend/.env
+backend/backend_django/myenv
+backend/backend_django/main_backend/db.sqlite3
+backend/backend_django/main_backend/*/**/__pycache__
+backend/backend_django/main_backend/Database/migrations/*

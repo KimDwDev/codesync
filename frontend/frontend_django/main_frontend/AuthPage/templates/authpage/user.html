@@ -1,0 +1,98 @@
+{% extends 'base/authpage.html' %}
+{% load static %}
+
+{% block script %}
+<script defer typte="module" src="{% static 'authpage/js/user/user_function.js' %}" ></script>
+<script type="module" defer src="{% static 'authpage/js/user/user_base.js' %}"></script>
+{% endblock %}
+
+{% block css %}
+<link rel="stylesheet" href="{% static 'authpage/css/user.css' %}">
+{% endblock %}
+
+{% block title %}
+<title>회원정보 수정</title>
+{% endblock %}
+
+
+{% block content %}
+<div class="updateContainer container" data-nestjsurl = {{ NESTJS_URL }}>
+    <!-- <div class="d-flex justify-content-center"><a href="/"><img src = "{% static 'DoorServer/img/CodeSyncLogo2.png' %}" style="width: 250px;"></a> </div> -->
+    <p class="text-center ment">Change Member Information</p>
+    <div class="form-cover">
+        <div method="post">
+            <!--비밀번호 확인-->
+    
+            <div class="mb-2">비밀번호 수정</div>
+            <hr>
+            <div class="input-group mb-3 newpw">
+                <div class="infolist">새로운 비밀번호</div>
+                <input id="password" type="password" placeholder="비밀번호를 입력하세요." />
+                <div class="error_password"></div>
+            </div>
+            <div class="input-group mb-3 newpw">
+                <div class="infolist">비밀번호 확인</div>
+                <input id="confirm_password" type="password" placeholder="비밀번호를 확인하세요" />
+                <div class="error_confirm_password"></div>
+            </div>
+            <!--추가 버튼-->
+            <div class="update-btn"><button type="button" class="btn btn-primary" id="passwordBtn">비밀번호 변경</button></div>
+            
+        </div>
+    </div>
+    <div class="form-cover">    
+            <!--여기는 자유롭게 수정하는 장소-->
+            <!--이름 입력-->
+        <div>
+            <div class="mb-2">상세정보 수정</div>
+            <hr>
+            <div class="input-group mb-3 nameLi">
+                <div class="nameLi">성</div>
+                <input id="firstName" type="text" aria-label="성" class="form-control namefir" >
+                <div class="error_first_name"></div>
+                <div class="nameLi">이름</div>
+                <input id="lastName" type="text" aria-label="이름" class="form-control namela" >
+                <div class="error_last_name"></div>
+            </div>
+            <!--성별-->
+            <div class="input-group mb-3 genderForm">
+                <div>성별</div>
+                <select class="form-select gender a" id="inputGroupSelect03" aria-label="select gender">
+                  <option selected>성별</option>
+                  <option value="man">남자</option>
+                  <option value="woman">여자</option>
+                </select>
+            </div>
+            <div class="input-group mb-3 genderForm">
+                <div>그룹</div>
+                <select class="form-select group a" id="inputGroupSelect03" aria-label="select society">
+                  <option selected>그룹</option>
+                  <option value="student">학생</option>
+                  <option value="employee">회사원</option>
+                  <option value="developer">개발자</option>
+                  <option value="free">무직</option>
+                </select>
+            </div>
+            <!--전화번호-->
+            <div class="row mb-3 phone-custom">
+                <div>전화번호</div>
+                <div class="phoneNum">
+                    <input type="text" class="form-control firstNumber phNum-box"  aria-label="First number" maxlength="3">
+                    <div>-</div>
+                    <input type="text" class="form-control middleNumber phNum-box"  aria-label="Middle number" maxlength="4">   
+                    <div>-</div>
+                    <input type="text" class="form-control lastNumber phNum-box"  aria-label="Last number" maxlength="4">
+                </div>
+                <div class="error_phone"></div>
+            </div>
+            <!-- 자기소개 -->
+            <div class="form-floating mb-3">
+                <textarea class="form-control introduce"  id="floatingTextarea2" style="height: 100px"></textarea>
+                <label id="intValue"  for="floatingTextarea2">자기소개</label>
+                <div class="error_introduce"></div>
+            </div>
+            <div class="update-btn"><button class="selfUpdate btn btn-primary" id="userUpdate">수정</button></div>
+        </div>
+    </div>
+</div>
+{% endblock %}
